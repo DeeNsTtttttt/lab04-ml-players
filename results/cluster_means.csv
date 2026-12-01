@@ -1,0 +1,4 @@
+cluster,доля,игроков,n_sessions,avg_len,total_len,kills_per_session,deaths_per_session,kd_ratio,explored_mean,chats_per_session,active_days,sessions_per_active_day,len_trend,deaths_trend,active_gap_mean,chats_per_hour,death_spike,explored_std
+0,0.352,422,9.1,608.361,5515.648,8.059,3.958,2.065,0.301,1.011,7.521,1.206,-1.909,-0.003,3.403,6.305,6.898,0.096
+1,0.332,399,7.857,591.983,4689.559,2.052,1.98,1.121,0.883,2.203,6.82,1.147,-0.354,-0.006,4.154,14.027,4.003,0.082
+2,0.316,379,13.24,595.697,7936.882,2.98,3.041,1.005,0.498,9.997,10.47,1.261,1.21,-0.023,2.494,62.558,6.111,0.098
