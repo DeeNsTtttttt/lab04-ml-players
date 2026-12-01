@@ -3,7 +3,7 @@
 .DEFAULT_GOAL := help
 PYTHON ?= python
 
-.PHONY: help install precommit dataset notebook lint format test check clean
+.PHONY: help install precommit dataset notebook notebook-build notebook-run analyze lint format test check clean
 
 # ---------- Установка ----------
 install: ## Установить зависимости (pip install -r requirements.txt)
@@ -15,6 +15,15 @@ precommit: ## Установить git-хуки pre-commit
 # ---------- Запуск ----------
 dataset: ## Сгенерировать синтетический датасет data/events.csv
 	$(PYTHON) src/lab04/make_dataset.py
+
+analyze: ## Пересчитать метрики и графики в results/ (копии картинок — в docs/img)
+	$(PYTHON) src/lab04/run_analysis.py
+
+notebook-build: ## Собрать notebooks/lab04.ipynb из описания шагов (scripts/make_notebook.py)
+	$(PYTHON) scripts/make_notebook.py
+
+notebook-run: notebook-build ## Собрать и исполнить ноутбук, чтобы выводы и графики были внутри
+	jupyter nbconvert --execute --inplace --to notebook --ExecutePreprocessor.timeout=900 notebooks/lab04.ipynb
 
 notebook: ## Открыть основной ноутбук в Jupyter
 	jupyter lab notebooks/lab04.ipynb
